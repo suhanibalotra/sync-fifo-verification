@@ -16,4 +16,4 @@ An 8-bit wide, 16-deep synchronous FIFO, designed and verified in SystemVerilog.
 - Assertions and functional coverage
 
 ## Status
-In progress: RTL next.
+In progress: RTL written; directed tests next.
