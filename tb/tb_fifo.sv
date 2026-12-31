@@ -1,4 +1,4 @@
-    `timescale 1ns / 1ps
+ `timescale 1ns / 1ps
     
     module tb_fifo;
      localparam WIDTH=8;
@@ -19,7 +19,14 @@
         rst_n = 0; wr_en = 0; rd_en = 0; din = 0;
         repeat (2) @(negedge clk);
         rst_n = 1;
+        //writing data 
+        for(int i=0; i<DEPTH; i++) begin
+        @(negedge clk) 
+        wr_en=1;
+        din=i;
+        end
+        @(negedge clk)
+        wr_en=0;
         #50 $finish;
-      end
-    
-    endmodule
+        end
+      endmodule
